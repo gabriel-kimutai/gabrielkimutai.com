@@ -54,7 +54,7 @@ const images: Record<string, { src: string; alt: string }> = {
               <a href={href}>{project.data.title}</a>
             </h3>
             <p>{project.data.description}</p>
-            <ul class="tag-list">
+            <ul class="tag-list" role="list">
               {project.data.categories?.map((c) => (
                 <li>{c}</li>
               ))}

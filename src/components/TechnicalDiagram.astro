@@ -15,6 +15,13 @@ const { caption, bleed = false, scroll = false } = Astro.props;
     { "diagram--bleed": bleed, "diagram--scroll": scroll },
   ]}
 >
-  <slot />
+  <div
+    class:list={[{ diagram__scroll: scroll }]}
+    tabindex={scroll ? 0 : undefined}
+    role={scroll ? "region" : undefined}
+    aria-label={scroll ? (caption ?? "Technical diagram") : undefined}
+  >
+    <slot />
+  </div>
   {caption && <figcaption class="diagram__caption">{caption}</figcaption>}
 </figure>

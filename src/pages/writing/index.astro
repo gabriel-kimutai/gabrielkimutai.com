@@ -31,7 +31,7 @@ const published = (await getCollection("writing").catch(() => []))
         published.length === 0 ? (
           <p class="muted">Nothing published yet.</p>
         ) : (
-          <ol class="entry-list">
+          <ol class="entry-list" role="list">
             {published.map((entry) => (
               <li class="entry">
                 <a class="entry__link" href={`/writing/${entry.id}/`}>
@@ -48,7 +48,7 @@ const published = (await getCollection("writing").catch(() => []))
                     <h2 class="entry__title">{entry.data.title}</h2>
                     <p class="entry__summary">{entry.data.description}</p>
                     {entry.data.tags.length > 0 && (
-                      <ul class="tech-meta entry__tags">
+                      <ul class="tech-meta entry__tags" role="list">
                         {entry.data.tags.map((tag) => (
                           <li>{tag}</li>
                         ))}

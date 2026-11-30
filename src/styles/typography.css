@@ -11,6 +11,11 @@ body {
   font-weight: 400;
   color: var(--text);
   letter-spacing: 0;
+  overflow-wrap: break-word;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
 }
 
 .meta,
@@ -33,7 +38,7 @@ pre,
 .tech-meta,
 .project-index {
   font-size: var(--fs-meta);
-  line-height: 16px;
+  line-height: var(--lh-meta);
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -67,7 +72,8 @@ h3 {
   line-height: 1.07;
 }
 
-p {
+p,
+li {
   text-wrap: pretty;
 }
 
@@ -97,7 +103,8 @@ a:hover {
 
 a:focus-visible,
 button:focus-visible,
-summary:focus-visible {
+summary:focus-visible,
+[tabindex="0"]:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
@@ -119,6 +126,7 @@ pre code {
 
 .prose {
   max-width: var(--measure);
+  container: prose / inline-size;
 }
 
 .prose h2 {
@@ -137,7 +145,8 @@ pre code {
 
 .prose ul,
 .prose ol {
-  margin: 1em 0 1em 1.15em;
+  margin: 1em 0;
+  padding-left: 1.15em;
 }
 
 .prose li + li {
@@ -165,6 +174,14 @@ pre code {
   font-family: var(--font-mono);
   font-size: var(--fs-small);
   margin: var(--space-5) 0;
+}
+
+@container prose (inline-size < 24rem) {
+  .prose table {
+    display: block;
+    overflow-x: auto;
+    max-inline-size: 100%;
+  }
 }
 
 .prose th,
