@@ -18,7 +18,7 @@
   --text: var(--ink);
   --text-muted: var(--ink-secondary);
   --text-faint: var(--ink-muted);
-  --accent-dim: color-mix(in srgb, var(--accent) 10%, transparent);
+  --accent-dim: color-mix(in oklab, var(--accent) 10%, transparent);
   --grid: #161616;
   --code-bg: var(--surface-sunken);
 
@@ -27,7 +27,6 @@
   --font-sans:
     "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, Arial, sans-serif;
-  --font-serif: var(--font-sans);
   --font-mono:
     "IBM Plex Mono", ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas,
     monospace;
@@ -35,17 +34,18 @@
   --measure: 40rem;
   --measure-wide: 75rem;
   --rail: 13rem;
-  --gutter: clamp(1.5rem, 4vw, 2.5rem);
+  --gutter: clamp(1rem, 4vw, 2.5rem);
   --header-h: 0rem;
+  --target-size: 24px;
 
   --fs-meta: 0.6875rem;
   --fs-small: 0.875rem;
   --fs-body: 1rem;
   --fs-lead: 1.125rem;
   --fs-h3: 1.875rem;
-  --fs-h2: clamp(2.25rem, 2rem + 1vw, 2.75rem);
-  --fs-h1: clamp(3rem, 2.2rem + 3vw, 4rem);
-  --fs-display-lg: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  --fs-h2: clamp(1.75rem, 1.35rem + 1.5vw, 2.75rem);
+  --fs-h1: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  --fs-display-lg: clamp(2.5rem, 1.5rem + 4.5vw, 6rem);
   --fs-display: clamp(4.5rem, 3rem + 6vw, 8.25rem);
 
   --lh-tight: 0.92;
@@ -67,8 +67,8 @@
   --duration: 180ms;
 }
 
-@media (min-width: 90rem) {
+@media (pointer: coarse) {
   :root {
-    --measure-wide: 75rem;
+    --target-size: 44px;
   }
 }

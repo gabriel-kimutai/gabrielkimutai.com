@@ -105,14 +105,15 @@ const toc = headings.filter((heading) => heading.depth === 2);
 </PageLayout>
 
 <script>
+  const tocMedia = window.matchMedia("(min-width: 1000px)");
+
   function syncToc() {
-    const wide = window.matchMedia("(min-width: 1000px)").matches;
     document.querySelectorAll("[data-toc]").forEach((node) => {
-      if (node instanceof HTMLDetailsElement) node.open = wide;
+      if (node instanceof HTMLDetailsElement) node.open = tocMedia.matches;
     });
   }
 
   syncToc();
-  window.addEventListener("resize", syncToc);
+  tocMedia.addEventListener("change", syncToc);
   document.addEventListener("astro:page-load", syncToc);
 </script>
